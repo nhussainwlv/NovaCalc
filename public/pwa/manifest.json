@@ -1,0 +1,30 @@
+{
+  "name": "NovaCalc — Sci-Fi Calculator",
+  "short_name": "NovaCalc",
+  "description": "A futuristic holographic calculator with offline PWA support",
+  "theme_color": "#0a0e1a",
+  "background_color": "#050810",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "start_url": "/",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

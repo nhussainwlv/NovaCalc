@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050810"/>
+      <stop offset="100%" stop-color="#0a1628"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="180" stroke="url(#glow)" stroke-width="3" opacity="0.3" fill="none"/>
+  <circle cx="256" cy="256" r="140" stroke="url(#glow)" stroke-width="2" opacity="0.5" fill="none"/>
+  <text x="256" y="290" text-anchor="middle" font-family="system-ui,sans-serif" font-size="200" font-weight="bold" fill="url(#glow)" filter="url(#blur)">N</text>
+  <text x="256" y="290" text-anchor="middle" font-family="system-ui,sans-serif" font-size="200" font-weight="bold" fill="url(#glow)">N</text>
+  <rect x="120" y="380" width="272" height="4" rx="2" fill="url(#glow)" opacity="0.6"/>
+</svg>
