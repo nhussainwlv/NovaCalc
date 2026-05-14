@@ -4,15 +4,20 @@ import { MAX_DISPLAY_LENGTH } from './constants'
 export function formatDisplay(value: number): string {
   if (!Number.isFinite(value)) return 'Error'
 
-  if (Math.abs(value) >= 1e12 || (Math.abs(value) < 1e-8 && value !== 0)) {
-    return value.toExponential(8).replace(/\.?0+e/, 'e')
+  if (Math.abs(value) >= 1e12 || (Math.abs(value) < 1e-9 && value !== 0)) {
+    return value.toExponential(6)
   }
 
-  const rounded = parseFloat(value.toPrecision(MAX_DISPLAY_LENGTH))
-  let str = String(rounded)
+  // Round to 12 significant digits to collapse float noise (e.g. sin(30) → 0.5)
+  const cleaned = parseFloat(value.toPrecision(12))
+  let str = String(cleaned)
+
+  if (str.includes('.')) {
+    str = str.replace(/\.?0+$/, '')
+  }
 
   if (str.length > MAX_DISPLAY_LENGTH) {
-    return value.toExponential(MAX_DISPLAY_LENGTH - 4)
+    return cleaned.toExponential(6)
   }
 
   return str

@@ -232,6 +232,14 @@ export function useCalculator(soundEnabled: boolean, hapticsEnabled: boolean) {
     [feedback],
   )
 
+  const setExpression = useCallback(
+    (expression: string) => {
+      feedback('click')
+      dispatch({ type: 'SET_EXPRESSION', expression })
+    },
+    [feedback],
+  )
+
   const clearHistory = useCallback(() => {
     dispatch({ type: 'SET_HISTORY', history: [] })
   }, [])
@@ -308,6 +316,7 @@ export function useCalculator(soundEnabled: boolean, hapticsEnabled: boolean) {
     toggleHistory,
     setHistoryOpen,
     loadFromHistory,
+    setExpression,
     clearHistory,
     copyResult,
   }

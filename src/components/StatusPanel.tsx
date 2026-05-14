@@ -5,10 +5,12 @@ interface StatusPanelProps {
   soundEnabled: boolean
   hapticsEnabled: boolean
   scientificMode: boolean
+  unitConverterOpen: boolean
   onToggleSound: () => void
   onToggleHaptics: () => void
   onToggleScientific: () => void
   onToggleHistory: () => void
+  onToggleUnitConverter: () => void
   onToggleTheme: () => void
   theme: 'dark' | 'light'
 }
@@ -25,14 +27,16 @@ export function StatusPanel({
   soundEnabled,
   hapticsEnabled,
   scientificMode,
+  unitConverterOpen,
   onToggleSound,
   onToggleHaptics,
   onToggleScientific,
   onToggleHistory,
+  onToggleUnitConverter,
   onToggleTheme,
   theme,
 }: StatusPanelProps) {
-  const { hours, minutes, seconds, date } = useClock()
+  const { hours, minutes, seconds, period, date } = useClock()
   const statusMsg = STATUS_MESSAGES[parseInt(seconds) % STATUS_MESSAGES.length]
 
   return (
@@ -62,6 +66,7 @@ export function StatusPanel({
           >
             :{seconds}
           </motion.span>
+          <span className="ml-1.5 text-[10px] sm:text-xs text-neon-cyan/80">{period}</span>
         </div>
       </div>
 
@@ -79,6 +84,12 @@ export function StatusPanel({
 
       <div className="flex flex-wrap gap-1.5">
         <ToggleChip label="LOG" active={false} onClick={onToggleHistory} />
+        <ToggleChip
+          label="UNT"
+          active={unitConverterOpen}
+          onClick={onToggleUnitConverter}
+          ariaLabel="Toggle unit converter"
+        />
         <ToggleChip
           label="SCI"
           active={scientificMode}

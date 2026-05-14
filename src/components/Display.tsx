@@ -57,7 +57,7 @@ export function Display({ expression, display, error, memory, onCopy }: DisplayP
       <AnimatePresence mode="wait">
         <motion.div
           key={display}
-          className={`text-right font-display font-bold truncate text-glow ${
+          className={`text-right font-display font-bold overflow-x-auto whitespace-nowrap text-glow ${
             isError ? 'text-red-400' : 'text-neon-blue'
           } text-3xl sm:text-4xl md:text-5xl`}
           initial={{ opacity: 0, y: 8 }}

@@ -150,17 +150,36 @@ class Parser {
   private parseMulDiv(): number {
     let left = this.parsePower()
 
-    while (
-      this.peek()?.type === 'operator' &&
-      ['*', '/'].includes((this.peek() as Token & { value: string }).value)
-    ) {
-      const op = (this.consume() as { type: 'operator'; value: string }).value
-      const right = this.parsePower()
-      if (op === '/' && right === 0) throw new ExpressionError('Division by zero')
-      left = op === '*' ? left * right : left / right
+    while (true) {
+      const token = this.peek()
+
+      if (token?.type === 'operator' && ['*', '/'].includes(token.value)) {
+        const op = (this.consume() as { type: 'operator'; value: string }).value
+        const right = this.parsePower()
+        if (op === '/' && right === 0) throw new ExpressionError('Division by zero')
+        left = op === '*' ? left * right : left / right
+        continue
+      }
+
+      if (this.canImplicitMultiply(token)) {
+        left *= this.parsePower()
+        continue
+      }
+
+      break
     }
 
     return left
+  }
+
+  private canImplicitMultiply(token: Token | undefined): boolean {
+    return (
+      !!token &&
+      (token.type === 'number' ||
+        token.type === 'lparen' ||
+        token.type === 'function' ||
+        token.type === 'constant')
+    )
   }
 
   private parsePower(): number {

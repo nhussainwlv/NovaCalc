@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { Display } from '../components/Display'
 import { GridBackground } from '../components/GridBackground'
 import { HistoryPanel } from '../components/HistoryPanel'
@@ -7,6 +8,7 @@ import { Keypad } from '../components/Keypad'
 import { Particles } from '../components/Particles'
 import { StartupAnimation } from '../components/StartupAnimation'
 import { StatusPanel } from '../components/StatusPanel'
+import { UnitConverterPanel } from '../components/UnitConverterPanel'
 import { useCalculator } from '../hooks/useCalculator'
 import { useInstallPrompt } from '../hooks/useInstallPrompt'
 import { useSettings } from '../hooks/useSettings'
@@ -17,6 +19,7 @@ export function CalculatorPage() {
   const calc = useCalculator(settings.soundEnabled, settings.hapticsEnabled)
   const { canInstall, install, dismiss } = useInstallPrompt()
   const showStartup = useStartupAnimation()
+  const [unitConverterOpen, setUnitConverterOpen] = useState(false)
 
   return (
     <div className="scanlines relative min-h-full flex flex-col">
@@ -49,10 +52,12 @@ export function CalculatorPage() {
             soundEnabled={settings.soundEnabled}
             hapticsEnabled={settings.hapticsEnabled}
             scientificMode={settings.scientificMode}
+            unitConverterOpen={unitConverterOpen}
             onToggleSound={toggleSound}
             onToggleHaptics={toggleHaptics}
             onToggleScientific={toggleScientific}
             onToggleHistory={calc.toggleHistory}
+            onToggleUnitConverter={() => setUnitConverterOpen((o) => !o)}
             onToggleTheme={toggleTheme}
             theme={settings.theme}
           />
@@ -103,6 +108,13 @@ export function CalculatorPage() {
         onClose={() => calc.setHistoryOpen(false)}
         onSelect={calc.loadFromHistory}
         onClear={calc.clearHistory}
+      />
+
+      <UnitConverterPanel
+        open={unitConverterOpen}
+        initialValue={calc.expression || (calc.display !== '0' ? calc.display : '')}
+        onClose={() => setUnitConverterOpen(false)}
+        onApply={calc.setExpression}
       />
 
       <InstallBanner visible={canInstall} onInstall={install} onDismiss={dismiss} />
