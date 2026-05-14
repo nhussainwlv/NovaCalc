@@ -2,6 +2,8 @@
 
 A production-ready, installable Progressive Web App calculator with a cinematic cyberpunk / holographic interface. Built with React, Vite, TypeScript, Tailwind CSS, and Framer Motion.
 
+**Live demo:** [https://novacalc.onrender.com](https://novacalc.onrender.com)
+
 ![NovaCalc](public/favicon.svg)
 
 ## Features
@@ -43,6 +45,7 @@ A production-ready, installable Progressive Web App calculator with a cinematic 
 | Animation | Framer Motion |
 | PWA | vite-plugin-pwa + Workbox |
 | Persistence | localStorage + IndexedDB backup |
+| Hosting | [Render](https://render.com) (Static Site) |
 
 ## Project Structure
 
@@ -60,6 +63,10 @@ public/
 scripts/
 └── generate-icons.mjs
 ```
+
+## Documentation
+
+For a full technical breakdown of how the app works — architecture, expression parser, PWA setup, state management, and deployment — see **[DOCS.md](./DOCS.md)**.
 
 ## Getting Started
 
@@ -96,6 +103,20 @@ The `dist/` folder contains the production build with generated service worker.
 npm run lint
 ```
 
+## Deployment
+
+NovaCalc is deployed as a **Render Static Site**.
+
+| Setting | Value |
+|---------|--------|
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+| Start Command | *(not required for static sites)* |
+
+Live URL: [https://novacalc.onrender.com](https://novacalc.onrender.com)
+
+A `render.yaml` blueprint and `public/_redirects` SPA fallback are included in the repo.
+
 ## PWA Installation
 
 ### Desktop (Chrome / Edge)
@@ -114,10 +135,9 @@ npm run lint
 3. App appears on the home screen with full offline capability
 
 ### Offline Verification
-1. Run `npm run build && npm run preview`
-2. Load the app once while online
-3. Disable network in DevTools → Application → Service Workers
-4. Reload — the app works fully offline
+1. Visit [https://novacalc.onrender.com](https://novacalc.onrender.com) once while online
+2. Disable network in DevTools → Application → Service Workers
+3. Reload — the app works fully offline
 
 ## App Icons Setup Guide
 
@@ -154,15 +174,9 @@ PWA manifest is configured in `vite.config.ts` (vite-plugin-pwa) and mirrored in
 | `Backspace` | Delete last character |
 | `Delete` / `Escape` | All clear |
 
-## Lighthouse PWA Checklist
+## Author
 
-- Web app manifest with name, icons, theme color
-- Service worker with precaching
-- HTTPS (required in production)
-- Responsive viewport meta tag
-- `theme-color` meta tag
-- Apple mobile web app meta tags
-- Offline fallback via Workbox `globPatterns`
+Built by [@Adrian](https://instagram.com/adrianjamesash)
 
 ## License
 
